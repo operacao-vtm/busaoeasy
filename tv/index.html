@@ -124,15 +124,16 @@ body{font-family:"Open Sans",Roboto,Arial,sans-serif;color:#E6F2F3;-webkit-text-
 <script>
 /* ============================================================
    TV BUSÃO AO VIVO · página só da TV
-   Lê a mesma base do BusaoEasy (Apps Script) só para ver: não manda
-   nada, não pede login e não guarda nada no aparelho. Do que a base
-   devolve, usa só as TVs e as O.S; o resto é descartado na hora.
+   Lê o banco do BusaoEasy (Supabase: busao_bens e busao_ocorrencias), do
+   mesmo jeito que o BusaoEasy abre sem login para quem só observa. Só lê:
+   não grava nada, não pede login e não guarda nada no aparelho.
    ============================================================ */
-var ENDERECO_BASE = "https://script.google.com/macros/s/AKfycbxdMBVpE22vm6yVGmE_xmZdxkHSK0YmCFCb4va_-KOtNtLjtF3kIvv0Z5W4ydKvaRflFw/exec";
+var SB_URL = "https://xqeyhsuoinayuwydyesu.supabase.co";
+var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZXloc3VvaW5heXV3eWR5ZXN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2ODM2NjAsImV4cCI6MjEwODI1OTY2MH0.qI3ExHVnS4gudCM4U4JSuPidzJUSVKneOcydoSLoMLw";
 var CICLO = 5000;
 var TECNICA = "Carlene";
 
-/* As 200 TVs como vêm de fábrica no BusaoEasy (nº e ônibus); a base corrige em seguida. */
+/* As 200 TVs como vêm de fábrica no BusaoEasy (nº e ônibus); o banco corrige em seguida. */
 var DE_FABRICA = [{"n":"1","onibus":"0414001"},{"n":"2","onibus":"0414001"},{"n":"3","onibus":"0323016"},{"n":"4","onibus":"0414002"},{"n":"5","onibus":"0414003"},{"n":"6","onibus":"0414003"},{"n":"7","onibus":"0414004"},{"n":"8","onibus":"0414004"},{"n":"9","onibus":"0414005"},{"n":"10","onibus":"0414005"},{"n":"11","onibus":""},{"n":"12","onibus":""},{"n":"13","onibus":"0414007"},{"n":"14","onibus":"0414007"},{"n":"15","onibus":"0414008"},{"n":"16","onibus":"0414008"},{"n":"17","onibus":"0414011"},{"n":"18","onibus":"0414011"},{"n":"19","onibus":""},{"n":"20","onibus":"0414009"},{"n":"21","onibus":"0414010"},{"n":"22","onibus":"0414010"},{"n":"23","onibus":"0423001"},{"n":"24","onibus":"0423002"},{"n":"25","onibus":"0423003"},{"n":"26","onibus":""},{"n":"27","onibus":"0423005"},{"n":"28","onibus":""},{"n":"29","onibus":"0423007"},{"n":"30","onibus":"0423008"},{"n":"31","onibus":""},{"n":"32","onibus":"0423010"},{"n":"33","onibus":"0423011"},{"n":"34","onibus":"0423012"},{"n":"35","onibus":"0423013"},{"n":"36","onibus":"0423014"},{"n":"37","onibus":"0423015"},{"n":"38","onibus":"0423016"},{"n":"39","onibus":"0423017"},{"n":"40","onibus":"0424001"},{"n":"41","onibus":"0424002"},{"n":"42","onibus":""},{"n":"43","onibus":""},{"n":"44","onibus":"0424005"},{"n":"45","onibus":"0424006"},{"n":"46","onibus":""},{"n":"47","onibus":"0424008"},{"n":"48","onibus":"0424009"},{"n":"49","onibus":"0424010"},{"n":"50","onibus":"0424011"},{"n":"51","onibus":"0424012"},{"n":"52","onibus":"0424013"},{"n":"53","onibus":"0424014"},{"n":"54","onibus":"0424015"},{"n":"55","onibus":"0424016"},{"n":"56","onibus":""},{"n":"57","onibus":"0424018"},{"n":"58","onibus":"0424019"},{"n":"59","onibus":""},{"n":"60","onibus":""},{"n":"61","onibus":""},{"n":"62","onibus":""},{"n":"63","onibus":"1019002"},{"n":"64","onibus":"1019002"},{"n":"65","onibus":""},{"n":"66","onibus":""},{"n":"67","onibus":"1019005"},{"n":"68","onibus":""},{"n":"69","onibus":"1023001"},{"n":"70","onibus":"1023002"},{"n":"71","onibus":"1023003"},{"n":"72","onibus":"1023004"},{"n":"73","onibus":"1023005"},{"n":"74","onibus":"1014005"},{"n":"75","onibus":"1023007"},{"n":"76","onibus":"1023008"},{"n":"77","onibus":"1023009"},{"n":"78","onibus":"1024001"},{"n":"79","onibus":"1024002"},{"n":"80","onibus":""},{"n":"81","onibus":"1024004"},{"n":"82","onibus":"1024005"},{"n":"83","onibus":"1024006"},{"n":"84","onibus":"1024007"},{"n":"85","onibus":"1024008"},{"n":"86","onibus":"1024009"},{"n":"87","onibus":""},{"n":"88","onibus":"1024041"},{"n":"89","onibus":"1024042"},{"n":"90","onibus":"1024043"},{"n":"91","onibus":"1024044"},{"n":"92","onibus":"1024045"},{"n":"93","onibus":"1024046"},{"n":"94","onibus":"1024047"},{"n":"95","onibus":"1024048"},{"n":"96","onibus":"1024049"},{"n":"97","onibus":"1024050"},{"n":"98","onibus":"1014002"},{"n":"99","onibus":"1014003"},{"n":"100","onibus":""},{"n":"101","onibus":""},{"n":"102","onibus":"1014006"},{"n":"103","onibus":"1014007"},{"n":"104","onibus":"1015006"},{"n":"105","onibus":""},{"n":"106","onibus":"1015008"},{"n":"107","onibus":"1015009"},{"n":"108","onibus":"623001"},{"n":"109","onibus":"623002"},{"n":"110","onibus":"623003"},{"n":"111","onibus":"623004"},{"n":"112","onibus":"623005"},{"n":"113","onibus":"623006"},{"n":"114","onibus":"623007"},{"n":"115","onibus":"623008"},{"n":"116","onibus":"624001"},{"n":"117","onibus":"624002"},{"n":"118","onibus":"624003"},{"n":"119","onibus":"624004"},{"n":"120","onibus":"624005"},{"n":"121","onibus":"624006"},{"n":"122","onibus":"624007"},{"n":"123","onibus":"624008"},{"n":"124","onibus":"624009"},{"n":"125","onibus":"624010"},{"n":"126","onibus":"624011"},{"n":"127","onibus":"624012"},{"n":"128","onibus":"624013"},{"n":"129","onibus":"624014"},{"n":"130","onibus":"624015"},{"n":"131","onibus":"624016"},{"n":"132","onibus":"624017"},{"n":"133","onibus":""},{"n":"134","onibus":"523001"},{"n":"135","onibus":""},{"n":"136","onibus":"523003"},{"n":"137","onibus":"523004"},{"n":"138","onibus":"523005"},{"n":"139","onibus":"523017"},{"n":"140","onibus":"523018"},{"n":"141","onibus":"533019"},{"n":"142","onibus":"523020"},{"n":"143","onibus":"524001"},{"n":"144","onibus":""},{"n":"145","onibus":"524003"},{"n":"146","onibus":"524004"},{"n":"147","onibus":"524005"},{"n":"148","onibus":"524006"},{"n":"149","onibus":"524007"},{"n":"150","onibus":"524008"},{"n":"151","onibus":"524009"},{"n":"152","onibus":"524010"},{"n":"153","onibus":"0923002"},{"n":"154","onibus":"0923004"},{"n":"155","onibus":"0923005"},{"n":"156","onibus":"0923007"},{"n":"157","onibus":"0923010"},{"n":"158","onibus":"0923009"},{"n":"159","onibus":"0923011"},{"n":"160","onibus":""},{"n":"161","onibus":"0923006"},{"n":"162","onibus":"0923008"},{"n":"163","onibus":"0923003"},{"n":"164","onibus":"0314016"},{"n":"165","onibus":"0314001"},{"n":"166","onibus":"0314001"},{"n":"167","onibus":""},{"n":"168","onibus":"0314005"},{"n":"169","onibus":""},{"n":"170","onibus":"0314002"},{"n":"171","onibus":""},{"n":"172","onibus":"0314003"},{"n":"173","onibus":""},{"n":"174","onibus":"0324017"},{"n":"175","onibus":"0324019"},{"n":"176","onibus":""},{"n":"177","onibus":""},{"n":"178","onibus":"0314006"},{"n":"179","onibus":""},{"n":"180","onibus":""},{"n":"181","onibus":""},{"n":"182","onibus":""},{"n":"183","onibus":"0323014"},{"n":"184","onibus":"0323017"},{"n":"185","onibus":""},{"n":"186","onibus":""},{"n":"187","onibus":"0323015"},{"n":"188","onibus":""},{"n":"189","onibus":""},{"n":"190","onibus":"0314010"},{"n":"191","onibus":""},{"n":"192","onibus":"0314011"},{"n":"193","onibus":""},{"n":"194","onibus":""},{"n":"195","onibus":""},{"n":"196","onibus":""},{"n":"197","onibus":"0314006"},{"n":"198","onibus":""},{"n":"199","onibus":""},{"n":"200","onibus":""}];
 var EMPRESAS = {"03":"São Pedro","04":"Eucatur","05":"Via Verde","06":"Expresso","09":"Líder","10":"Vega"};
 
@@ -144,9 +145,10 @@ function normalizarOnibus(v){ var t=trim(v); return /^\d{6}$/.test(t) ? "0"+t : 
 function empresaDoOnibus(v){ var t=normalizarOnibus(v); return /^\d{7}$/.test(t) ? (EMPRESAS[t.slice(0,2)]||"") : ""; }
 function lerPedido(v){
   if(!v) return null;
-  if(typeof v==="object") return v;
+  if(typeof v==="object") return (v && Object.prototype.toString.call(v.itens)==="[object Array]") ? v : null;
   try{ var o=JSON.parse(v); return (o && Object.prototype.toString.call(o.itens)==="[object Array]") ? o : null; }catch(e){ return null; }
 }
+function iso(v){ if(!v) return ""; var d=new Date(v); return isNaN(d.getTime()) ? "" : d.toISOString(); }
 function ocorrenciaCorrente(b){
   if(!b.ocorrencias || !b.ocorrencias.length) return null;
   for(var i=b.ocorrencias.length-1;i>=0;i--){
@@ -175,66 +177,89 @@ var BENS = DE_FABRICA.map(function(f){
 var porN = {};
 BENS.forEach(function(b){ porN[b.n]=b; });
 
-/* ---------- base (igual ao Nuvem.absorver do BusaoEasy, só leitura) ---------- */
-var marca = "", ocupada = false, estadoBase = "", carregou = false;
+/* ---------- banco (igual à leitura do BusaoEasy: só o que mudou desde a última vez) ---------- */
+var marca = {bens:"", oc:""}, ocupada = false, estadoBase = "", carregou = false;
+var CAMPOS_BENS = "n,onibus,empresa,cadastrado_por,atualizado_em";
+var CAMPOS_OC = "id,bem_n,nc,os,status_and,encerrada_por_em,criada_em,pedido,aberta_por,alterada_por,encerrada_por,excluida,atualizado_em";
 
-function absorver(resp){
-  (resp.bens||[]).forEach(function(rb){
-    var b=porN[String(rb.n)];
+function pede(url, pronto){
+  var x = new XMLHttpRequest(), fim = false;
+  function acabou(erro, dados){ if(fim) return; fim = true; pronto(erro, dados); }
+  try{
+    x.open("GET", url, true);
+    x.setRequestHeader("apikey", SB_ANON);
+    x.setRequestHeader("Authorization", "Bearer " + SB_ANON);
+    x.timeout = 30000;
+    x.onreadystatechange = function(){
+      if(x.readyState!==4) return;
+      if(x.status<200 || x.status>=300){ acabou("HTTP "+x.status); return; }
+      try{ acabou(null, JSON.parse(x.responseText)); }catch(e){ acabou("resposta"); }
+    };
+    x.ontimeout = function(){ acabou("tempo"); };
+    x.send();
+  }catch(e){ acabou(String(e)); }
+}
+
+/* lê uma tabela inteira em páginas de 1000, a partir da marca */
+function puxa(tabela, campos, chave, desde, pronto){
+  var saida = [], de = 0;
+  function pagina(){
+    var url = SB_URL + "/rest/v1/" + tabela + "?select=" + campos +
+      (desde ? "&atualizado_em=gte." + encodeURIComponent(desde) : "") +
+      "&order=atualizado_em.asc," + chave + ".asc&offset=" + de + "&limit=1000";
+    pede(url, function(erro, dados){
+      if(erro){ pronto(erro); return; }
+      saida = saida.concat(dados || []);
+      if((dados || []).length === 1000){ de += 1000; pagina(); }
+      else pronto(null, saida);
+    });
+  }
+  pagina();
+}
+
+function absorverBens(linhas){
+  linhas.forEach(function(r){
+    var b = porN[String(r.n)];
+    if(r.atualizado_em) marca.bens = r.atualizado_em;
     if(!b) return;
-    if(String(rb.atualizadoEm||"") <= String(b.atualizadoEm||"")) return;
-    b.onibus = normalizarOnibus(rb.onibus);
-    b.empresa = rb.empresa==null ? "" : String(rb.empresa);
-    b.cadastradoPor = rb.cadastradoPor||"";
-    b.atualizadoEm = rb.atualizadoEm||"";
+    var t = iso(r.atualizado_em);
+    if(t && t <= b.atualizadoEm) return;
+    b.onibus = normalizarOnibus(r.onibus);
+    b.empresa = r.empresa==null ? "" : String(r.empresa);
+    b.cadastradoPor = r.cadastrado_por || "";
+    b.atualizadoEm = t;
   });
-  (resp.ocorrencias||[]).forEach(function(ro){
-    var b=porN[String(ro.bemN)];
+}
+function absorverOcorrencias(linhas){
+  linhas.forEach(function(r){
+    if(r.atualizado_em) marca.oc = r.atualizado_em;
+    var b = porN[String(r.bem_n)];
     if(!b) return;
-    var i=-1;
-    for(var k=0;k<b.ocorrencias.length;k++){ if(b.ocorrencias[k].id===ro.id){ i=k; break; } }
+    var t = iso(r.atualizado_em), i = -1;
+    for(var k=0;k<b.ocorrencias.length;k++){ if(b.ocorrencias[k].id===r.id){ i=k; break; } }
     var novo = {
-      id:ro.id, nc:ro.nc||"", os:ro.os||"", statusAnd:ro.statusAnd||"Aberta",
-      encerradaPorEm:ro.encerradaPorEm||"", criadaEm:ro.criadaEm||"", pedido:lerPedido(ro.pedido),
-      abertaPor:ro.abertaPor||"", alteradaPor:ro.alteradaPor||"", encerradaPor:ro.encerradaPor||"",
-      excluida: ro.excluida==1 || ro.excluida===true, atualizadoEm:ro.atualizadoEm||""
+      id:r.id, nc:r.nc||"", os:r.os||"", statusAnd:r.status_and||"Aberta",
+      encerradaPorEm:iso(r.encerrada_por_em)||r.encerrada_por_em||"", criadaEm:iso(r.criada_em)||r.criada_em||"",
+      pedido:lerPedido(r.pedido), abertaPor:r.aberta_por||"", alteradaPor:r.alterada_por||"",
+      encerradaPor:r.encerrada_por||"", excluida: r.excluida===true || r.excluida==1, atualizadoEm:t
     };
     if(i<0) b.ocorrencias.push(novo);
-    else if(String(ro.atualizadoEm||"") > String(b.ocorrencias[i].atualizadoEm||"")) b.ocorrencias[i]=novo;
+    else if(t > (b.ocorrencias[i].atualizadoEm||"")) b.ocorrencias[i] = novo;
   });
-  (resp.renumeradas||[]).forEach(function(t){
-    BENS.forEach(function(b){ b.ocorrencias.forEach(function(o){ if(o.id===t.id) o.os=t.para; }); });
-  });
-  /* resp.usuarios, atividades e e-mails: ignorados de propósito. */
-  if(resp.agora) marca = resp.agora;
 }
 
 function sincronizar(pronto){
   if(ocupada){ pronto(); return; }
   ocupada = true;
-  var x = new XMLHttpRequest(), fim = false;
-  function acabou(ok){
-    if(fim) return; fim = true; ocupada = false;
-    estadoBase = ok ? "ok" : "erro";
-    pronto();
-  }
-  try{
-    x.open("POST", ENDERECO_BASE, true);
-    /* text/plain: o Apps Script não responde à verificação prévia do navegador */
-    x.setRequestHeader("Content-Type","text/plain;charset=utf-8");
-    x.timeout = 60000;
-    x.onreadystatechange = function(){
-      if(x.readyState!==4) return;
-      if(x.status<200 || x.status>=300){ acabou(false); return; }
-      try{
-        var r = JSON.parse(x.responseText);
-        if(!r || !r.ok) throw new Error(r && r.erro || "recusado");
-        absorver(r); carregou = true; acabou(true);
-      }catch(e){ acabou(false); }
-    };
-    x.ontimeout = function(){ acabou(false); };
-    x.send(JSON.stringify({bens:[], ocorrencias:[], usuarios:[], atividades:[], emails:[], desde:marca, ficha:null}));
-  }catch(e){ acabou(false); }
+  function fim(ok){ ocupada = false; estadoBase = ok ? "ok" : "erro"; if(ok) carregou = true; pronto(); }
+  puxa("busao_bens", CAMPOS_BENS, "n", marca.bens, function(erro, bens){
+    if(erro){ fim(false); return; }
+    puxa("busao_ocorrencias", CAMPOS_OC, "id", marca.oc, function(erro2, ocs){
+      if(erro2){ fim(false); return; }
+      absorverBens(bens); absorverOcorrencias(ocs);
+      fim(true);
+    });
+  });
 }
 
 /* ---------- o quadro (igual ao ModoTV do BusaoEasy) ---------- */
